@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About Us</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <link rel="stylesheet" href="AboutUs.css">
+</head>
+<body>
+    <h1>History of Banking</h1>
+    <p>
+The concept of banking can be traced back to 2000 BC in Mesopotamia, where temples and merchants accepted deposits and provided loans in the form of grain and silver.
+In the classical era, Greek and Roman bankers expanded these practices by offering loans, deposits, and money exchange.
+
+During the Middle Ages, the great banking families of Italy (like the Medici) introduced modern systems such as checks, bills of exchange, and international finance.
+Later, in the 17th century, the Bank of Amsterdam (1609) and the Bank of England (1694) established the foundation of the modern banking system, including currency stability and central banking functions.
+
+Today, banking has evolved into a global financial system, offering digital services like ATMs, online banking, mobile apps, and secure international transactions.
+
+</p>
+
+<section class="about">
+    <div class="about-text">
+      <h2>About Us</h2>
+      <p>
+        At Global Banking, we are committed to helping individuals, families, 
+        and businesses achieve their financial goals. With decades of experience, 
+        we provide reliable banking services, innovative digital solutions, and 
+        customer-first support.
+      </p>
+      <p>
+        Our mission is to build long-lasting trust with our customers by offering 
+        secure and convenient financial products. From savings accounts to business 
+        loans, we empower our clients with the tools they need to succeed.
+      </p>
+      <p>
+        With a network of branches nationwide and a robust online banking system, 
+        we ensure that your money is always within reach. 
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ Section -->
+  <section class="faq">
+    <h2>Frequently Asked Questions</h2>
+    <div class="faq-item">
+      <div class="faq-question">What services does Global Banking offer?</div>
+      <div class="faq-answer">We provide savings accounts, current accounts, loans, credit cards, online banking, and wealth management solutions.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Is my money safe with Global Banking?</div>
+      <div class="faq-answer">Yes! We use advanced encryption, multi-factor authentication, and are regulated by leading financial authorities.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">Can I open an account online?</div>
+      <div class="faq-answer">Absolutely! You can open a savings or current account through our online banking portal in just a few steps.</div>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Global Banking. All Rights Reserved.</p>
+    <div class="social-icons">
+      <a href="https://facebook.com"><i class="fab fa-facebook"></i></a>
+      <a href="https://linkedin.com"><i class="fab fa-linkedin"></i></a>
+      <a href="https://twitter.com"><i class="fab fa-twitter"></i></a>
+      <a href="https://google.com"><i class="fab fa-google"></i></a>
+      <a href="https://skype.com"><i class="fab fa-skype"></i></a>
+    </div><br><br>
+
+    <div class="go"><li><a href="index.html">Go Back</a></li></divclass></div>
+  </footer>
+
+  <script>
+    // FAQ toggle script
+    document.querySelectorAll(".faq-question").forEach(question => {
+      question.addEventListener("click", () => {
+        const answer = question.nextElementSibling;
+        answer.style.display = answer.style.display === "block" ? "none" : "block";
+      });
+    });
+  </script>
+
+</body>
+</html>

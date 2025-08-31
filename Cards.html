@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cards</title>
+    <link rel="stylesheet" href="Cards.css">
+</head>
+<body>
+    <header>
+    <h1>Our Bank Cards</h1>
+    <p>Choose the right card for your needs</p>
+  </header>
+
+  <section class="card-options">
+    <div class="card">
+      <h2>Debit Card</h2>
+      <p>Access your money anytime directly from your savings or current account.</p>
+      <button onclick="showDetails('Debit Card')">Learn More</button>
+    </div>
+
+    <div class="card">
+      <h2>Credit Card</h2>
+      <p>Shop now and pay later with exclusive rewards and cashback offers.</p>
+      <button onclick="showDetails('Credit Card')">Learn More</button>
+    </div>
+
+    <div class="card">
+      <h2>Prepaid Card</h2>
+      <p>Load money in advance and enjoy safe and easy transactions worldwide.</p>
+      <button onclick="showDetails('Prepaid Card')">Learn More</button>
+    </div>
+
+    <div class="card">
+      <h2>Business Card</h2>
+      <p>Manage company expenses efficiently with our dedicated business cards.</p>
+      <button onclick="showDetails('Business Card')">Learn More</button>
+    </div>
+  </section>
+
+  <section class="apply">
+    <h2>Apply for a Card</h2>
+    <form id="applyForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="cardType">Choose Card Type:</label>
+      <select id="cardType" required>
+        <option value="">-- Select --</option>
+        <option value="Debit Card">Debit Card</option>
+        <option value="Credit Card">Credit Card</option>
+        <option value="Prepaid Card">Prepaid Card</option>
+        <option value="Business Card">Business Card</option>
+      </select>
+
+      <button type="submit">Apply</button>
+    </form>
+
+    <p id="confirmation"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 MyBank. All rights reserved.</p>
+
+    <div class="go"><li><a href="index.html">Go Back</a></li></divclass></div>
+  </footer>
+
+  <script>
+
+    function showDetails(cardType) {
+  alert("More details about " + cardType + " will be available soon!");
+}
+
+document.getElementById("applyForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const cardType = document.getElementById("cardType").value;
+
+  document.getElementById("confirmation").innerText = 
+    `Thank you ${name}! Your application for a ${cardType} has been received. We will contact you at ${email}.`;
+
+  // Optionally save in localStorage
+  let applications = JSON.parse(localStorage.getItem("cardApplications")) || [];
+  applications.push({ name, email, cardType, date: new Date().toLocaleString() });
+  localStorage.setItem("cardApplications", JSON.stringify(applications));
+});
+  </script>
+
+</body>
+</html>

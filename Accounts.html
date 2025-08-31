@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Open Bank Account</title>
+    <link rel="stylesheet" href="Accounts.css">
+</head>
+<body>
+   <!-- <header>
+    <h1>Our Bank</h1>
+    </header>
+
+     <main class="accounts-container">
+    <h2>Our Accounts & Services</h2>
+    <p>Choose from a wide range of accounts to manage your money effectively.</p>
+
+    <div class="account-types">
+
+      
+      <div class="account-card">
+        <i class="fas fa-piggy-bank"></i>
+        <h3>Savings Account</h3>
+        <p>Grow your savings with attractive interest rates and enjoy easy withdrawals anytime.</p>
+        <button onclick="openAccount('Savings Account')">Open Account</button>
+      </div>
+
+   
+      <div class="account-card">
+        <i class="fas fa-briefcase"></i>
+        <h3>Current Account</h3>
+        <p>Perfect for businesses and professionals with unlimited transactions and overdraft facilities.</p>
+        <button onclick="openAccount('Current Account')">Open Account</button>
+      </div>
+
+    
+      <div class="account-card">
+        <i class="fas fa-lock"></i>
+        <h3>Fixed Deposit</h3>
+        <p>Secure your future with high returns and flexible tenure options on fixed deposits.</p>
+        <button onclick="openAccount('Fixed Deposit')">Open Account</button>
+      </div> -->
+
+  <h1>Our Bank Accounts</h1>
+
+  <!-- Menu buttons -->
+  <div class="account-menu">
+    <button onclick="showAccount('savings')">Savings Account</button>
+    <button onclick="showAccount('current')">Current Account</button>
+    <button onclick="showAccount('fixed')">Fixed Deposit</button>
+  </div>
+
+  <!-- Account details sections -->
+  <div id="savings" class="account-section" style="display:none";>
+    <h2>Savings Account</h2>
+    <p>A Savings Account helps you deposit money safely and earn interest. Perfect for personal savings and daily needs.</p>
+  </div>
+
+  <div id="current" class="account-section" style="display:none;">
+    <h2>Current Account</h2>
+    <p>A Current Account is designed for businesses with higher transaction needs. It allows frequent deposits and withdrawals.</p>
+  </div>
+
+  <div id="fixed" class="account-section" style="display:none;">
+    <h2>Fixed Deposit</h2>
+    <p>A Fixed Deposit offers a higher interest rate for a fixed period. Ideal for safe and steady returns.</p>
+  </div>
+
+  <h1>Open a Bank Account</h1>
+
+  <form id="accountForm">
+    <label for="accountType">Select Account Type:</label>
+    <select id="accountType" required>
+      <option value="">--Choose Account--</option>
+      <option value="Savings">Savings Account</option>
+      <option value="Current">Current Account</option>
+      <option value="Fixed Deposit">Fixed Deposit</option>
+    </select>
+
+    <label for="name">Full Name:</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" placeholder="Enter your email" required>
+
+    <label for="phone">Phone:</label>
+    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+    <label for="msg">Message / Note:</label>
+    <textarea id="msg" placeholder="Any additional info"></textarea>
+
+    <button type="submit">Submit Application</button>
+  </form>
+
+  <p id="successMsg" style="color: green; font-weight: bold; display: none;">
+    ✅ Your application has been submitted successfully!
+  </p>
+
+  
+
+  <script>
+    function showAccount(accountId) {
+  document.querySelectorAll(".account-section").forEach(section => {
+    section.style.display = "none";
+  });
+
+
+  document.getElementById(accountId).style.display = "block";
+}
+
+
+document.getElementById("accountForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const accountType = document.getElementById("accountType").value;
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const phone = document.getElementById("phone").value;
+  const msg = document.getElementById("msg").value;
+  const date = new Date().toLocaleString();
+
+  // Application object
+  const application = { accountType, name, email, phone, msg, date };
+
+  // Save to localStorage
+  let applications = JSON.parse(localStorage.getItem("applications")) || [];
+  applications.push(application);
+  localStorage.setItem("applications", JSON.stringify(applications));
+
+  // Show success message
+  document.getElementById("successMsg").style.display = "block";
+
+  // Reset form
+  document.getElementById("accountForm").reset();
+});
+  </script>
+
+<div class="go"><li><a href="index.html">Go Back</a></li></divclass></div>
+</body>
+</html>

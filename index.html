@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Banking</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css">
+</head>
+<body>
+    <div class="main">
+        <div class="navbar">
+            <div class="icon">
+            <img src="BankLogo1.png" alt="Bank" width="100" height="auto" style="background: transparent;">
+
+
+            </div>
+            <div class="menu">
+                <ul>
+                    <li><a href="About Us.html">About Us</a></li>
+                    <li><a href="Accounts.html">Accounts</a></li>
+                    <li><a href="Investiments-Deposites.html">Investiments & Deposites</a></li>
+                    <li><a href="Loans.html">Loans</a></li>
+                    <li><a href="Cards.html">Cards</a></li>
+                    <li><a href="Digital.html">Digital</a></li>
+                    <li><a href="Information-Services.html">Information & Services</a></li>
+                </ul>
+            </div>
+            <div class="search">
+                <input type="search" class="srch" placeholder="Type to Search">
+                <button class="btn">Search</button>
+
+            </div>
+            <div class="hamburger">
+                <i class="fa-solid fa-bars"></i>
+            </div>
+        </div>
+        <div class="content">
+            <div class="text-section">
+                <h1>Personal Banking, Online Banking  <span>&</span> Business Solutions</h1>
+                <p class="par">Access your accounts anytime, anywhere, with our reliable and secure online services.Manage your savings, deposits, and loans with ease through our secure digital platform.Smart financial tools to help you grow and manage your business effectively.</p>
+                <button class="cn"><a href="#">Let's Create Account</a></button>
+            </div>
+
+        </div>
+        <div class="form">
+            <h2> LOGIN <i class="fa-regular fa-user"></i></h2>
+            <input type="email" placeholder="Enter Email Here">
+            <input type="password" placeholder="Enter Password Here">
+            <button class="btnn"><a href="#">LOGIN</a></button>
+
+            <p class="link">Don't have a account?<a href="Sign-Up.html">Sign Up </a>Here</p>
+            <p class="liw">Log in with</p>
+
+            <div class="icons">
+                <a href="https://facebook.com"><i class="fab fa-facebook"></i></a>
+                <a href="https://linkedin.com"><i class="fab fa-linkedin"></i></a>
+                <a href="https://google.com"><i class="fab fa-google-plus"></i></a>
+                <a href="https://twitter.com"><i class="fab fa-twitter"></i></a>
+                <a href="https://skype.com"><i class="fab fa-skype"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const hamburger=document.querySelector('.hamburger');
+        const menu=document.querySelector('.menu ul');
+
+        hamburger.addEventListener('click', ()=>{
+            menu.classList.toggle('active');
+
+        });
+    </script>
+</body>
+</html>

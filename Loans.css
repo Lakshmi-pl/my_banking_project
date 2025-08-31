@@ -1,0 +1,99 @@
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  background: #f7f9fc;
+}
+
+header {
+  background: #004d66;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+.loan-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+}
+
+.loan {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+.loan h2 {
+  color: #004d66;
+}
+
+button {
+  margin-top: 10px;
+  background: #008CBA;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #006f8a;
+}
+
+.apply {
+  margin: 20px;
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.apply h2 {
+  color: #004d66;
+}
+
+label {
+  display: block;
+  margin-top: 10px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 8px;
+  margin-top: 5px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+}
+
+#confirmation {
+  margin-top: 15px;
+  font-weight: bold;
+  color: green;
+}
+
+footer {
+  text-align: center;
+  padding: 15px;
+  background: #004d66;
+  color: white;
+  margin-top: 20px;
+}
+
+
+.go a {
+  color: white !important;  /* force white */
+  text-decoration:none;
+}
+.go li{
+    list-style: none;
+}
+
+.go a:hover {
+  color: #ffd166 !important; /* hover color */
+}

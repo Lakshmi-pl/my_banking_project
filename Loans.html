@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loans</title>
+    <link rel="stylesheet" href="Loans.css">
+</head>
+<body>
+   <header>
+    <h1>Our Loan Services</h1>
+    <p>Flexible and affordable loans for your needs</p>
+  </header>
+
+  <section class="loan-options">
+    <div class="loan">
+      <h2>Home Loan</h2>
+      <p>Buy your dream house with low interest rates and flexible repayment options.</p>
+      <button onclick="showLoanDetails('Home Loan')">Learn More</button>
+    </div>
+
+    <div class="loan">
+      <h2>Personal Loan</h2>
+      <p>Get instant personal loans for medical, travel, or emergency needs.</p>
+      <button onclick="showLoanDetails('Personal Loan')">Learn More</button>
+    </div>
+
+    <div class="loan">
+      <h2>Education Loan</h2>
+      <p>Invest in your future with loans for higher education in India or abroad.</p>
+      <button onclick="showLoanDetails('Education Loan')">Learn More</button>
+    </div>
+
+    <div class="loan">
+      <h2>Car Loan</h2>
+      <p>Drive your dream car home with our easy EMI plans and low interest rates.</p>
+      <button onclick="showLoanDetails('Car Loan')">Learn More</button>
+    </div>
+  </section>
+
+  <section class="apply">
+    <h2>Apply for a Loan</h2>
+    <form id="loanForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="loanType">Choose Loan Type:</label>
+      <select id="loanType" required>
+        <option value="">-- Select --</option>
+        <option value="Home Loan">Home Loan</option>
+        <option value="Personal Loan">Personal Loan</option>
+        <option value="Education Loan">Education Loan</option>
+        <option value="Car Loan">Car Loan</option>
+      </select>
+
+      <label for="amount">Loan Amount (₹):</label>
+      <input type="number" id="amount" required>
+
+      <button type="submit">Apply</button>
+    </form>
+
+    
+
+    <p id="confirmation"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 MyBank. All rights reserved.</p>
+
+    <div class="go"><li><a href="index.html">Go Back</a></li></divclass></div>
+
+  </footer> 
+  <script>
+    function showLoanDetails(loanType) {
+  alert("More details about " + loanType + " will be available soon!");
+}
+
+document.getElementById("loanForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const name = document.getElementById("name").value;
+  const email = document.getElementById("email").value;
+  const loanType = document.getElementById("loanType").value;
+  const amount = document.getElementById("amount").value;
+
+  document.getElementById("confirmation").innerText = 
+    `Thank you ${name}! Your application for a ${loanType} of ₹${amount} has been received. We will contact you at ${email}.`;
+
+  // Save applications in localStorage
+  /*let loanApplications = JSON.parse(localStorage.getItem("loanApplications")) || [];
+  loanApplications.push({ name, email, loanType, amount, date: new Date().toLocaleString() });
+  localStorage.setItem("loanApplications", JSON.stringify(loanApplications)); */
+});
+  </script>
+
+</body>
+</html>

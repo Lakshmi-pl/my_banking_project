@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Investiments & Deposites</title>
+    <link rel="stylesheet" href="Investiments-Deposites.css">
+</head>
+<body>
+    <header>
+    <h1>Bank Investments & Deposits</h1>
+    <p>Your trusted partner in financial growth</p>
+  </header>
+
+  <section class="investment-options">
+    <h2>Investment Options</h2>
+    <div class="card">
+      <h3>Fixed Deposit (FD)</h3>
+      <p>Earn guaranteed returns with flexible tenures ranging from 7 days to 10 years.</p>
+      <button onclick="calculateFD()">Calculate FD Returns</button>
+    </div>
+
+    <div class="card">
+      <h3>Recurring Deposit (RD)</h3>
+      <p>Save small amounts monthly and build a secure future with attractive interest rates.</p>
+      <button onclick="calculateRD()">Calculate RD Returns</button>
+    </div>
+
+    <div class="card">
+      <h3>Mutual Funds</h3>
+      <p>Diversify your investments and grow wealth with expert-managed funds.</p>
+      <button onclick="showAlert('Mutual Funds')">Learn More</button>
+    </div>
+
+    <div class="card">
+      <h3>Government Bonds</h3>
+      <p>Invest in safe government-backed securities with stable returns.</p>
+      <button onclick="showAlert('Government Bonds')">Learn More</button>
+    </div>
+  </section>
+
+  <section class="calculator">
+    <h2>FD & RD Calculator</h2>
+    <form id="calcForm">
+      <label for="amount">Deposit Amount (₹):</label>
+      <input type="number" id="amount" required>
+
+      <label for="rate">Interest Rate (% per annum):</label>
+      <input type="number" id="rate" required>
+
+      <label for="time">Time (years):</label>
+      <input type="number" id="time" required>
+
+      <button type="submit">Calculate</button>
+    </form>
+
+    <p id="result"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 MyBank. All rights reserved.</p>
+
+    <div class="go"><li><a href="index.html">Go Back</a></li></divclass></div>
+  </footer>
+
+  <script>
+
+    function calculateFD() {
+  alert("FD Calculator is available below. Enter your details.");
+}
+
+function calculateRD() {
+  alert("RD Calculator is available below. Enter your details.");
+}
+
+function showAlert(type) {
+  alert("More details about " + type + " will be available soon.");
+}
+
+document.getElementById("calcForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const amount = parseFloat(document.getElementById("amount").value);
+  const rate = parseFloat(document.getElementById("rate").value);
+  const time = parseFloat(document.getElementById("time").value);
+
+  // FD Simple Compound Interest Formula
+  const maturity = amount * Math.pow((1 + (rate/100)), time);
+
+  document.getElementById("result").innerText = 
+    `Maturity Amount: ₹${maturity.toFixed(2)} (Principal + Interest)`;
+});
+  </script>
+
+</body>
+</html>

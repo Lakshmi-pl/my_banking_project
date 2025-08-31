@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UserInfo</title>
+    <link rel="stylesheet" href="UserInformation.css">
+</head>
+<body>
+    <div class="dashboard">
+    <h2>Welcome, <span id="userName"></span> 👋</h2>
+    <p class="balance">💰 Balance: ₹<span id="balance">0</span></p>
+
+    <input type="number" id="amount" placeholder="Enter amount">
+    <button onclick="deposit()">➕ Deposit</button>
+    <button onclick="withdraw()">➖ Withdraw</button>
+    <button onclick="logout()">🚪 Logout</button>
+
+    <div class="transactions">
+      <h3>📜 Transaction History</h3>
+      <ul id="transactionList"></ul>
+    </div>
+  </div>
+
+  <script>
+    // Load logged in user
+    let user = JSON.parse(localStorage.getItem("bankUser"));
+
+    if (!user) {
+      alert("⚠️ Please login first!");
+      window.location.href = "Login.html";
+    }
+
+    document.getElementById("userName").innerText = user.name;
+    document.getElementById("balance").innerText = user.balance;
+
+    function deposit() {
+      let amount = parseFloat(document.getElementById("amount").value);
+      if (amount > 0) {
+        user.balance += amount;
+        user.transactions.push(`Deposited ₹${amount}`);
+        updateData();
+      } else {
+        alert("Enter valid amount!");
+      }
+    }
+
+    function withdraw() {
+      let amount = parseFloat(document.getElementById("amount").value);
+      if (amount > 0 && amount <= user.balance) {
+        user.balance -= amount;
+        user.transactions.push(`Withdrew ₹${amount}`);
+        updateData();
+      } else {
+        alert("Not enough balance or invalid amount!");
+      }
+    }
+
+    function updateData() {
+      document.getElementById("balance").innerText = user.balance;
+
+      // update in localStorage for persistence
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      let index = users.findIndex(u => u.email === user.email);
+      if (index !== -1) users[index] = user;
+
+      localStorage.setItem("users", JSON.stringify(users));
+      localStorage.setItem("bankUser", JSON.stringify(user));
+
+      renderTransactions();
+    }
+
+    function renderTransactions() {
+      let list = document.getElementById("transactionList");
+      list.innerHTML = "";
+      user.transactions.forEach(t => {
+        let li = document.createElement("li");
+        li.textContent = t;
+        list.appendChild(li);
+      });
+    }
+
+    function logout() {
+      localStorage.removeItem("bankUser");
+      window.location.href = "Login.html";
+    }
+
+    renderTransactions();
+  </script>
+
+  <div class="go"><li><a href="index.html">Go Back</a></li></divclass></div>
+
+</body>
+</html>

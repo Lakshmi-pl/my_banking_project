@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital</title>
+    <link rel="stylesheet" href="Digital.css">
+</head>
+<body>
+    <header>
+    <h1>Digital Banking Services</h1>
+    <p>Secure • Fast • Anytime • Anywhere</p>
+  </header>
+
+  <section class="services">
+    <div class="service">
+      <h2>Mobile Banking</h2>
+      <p>Bank on the go with our secure mobile app.</p>
+      <button onclick="showInfo('Mobile Banking')">Learn More</button>
+    </div>
+
+    <div class="service">
+      <h2>Net Banking</h2>
+      <p>Manage accounts, transfer funds, and pay bills online.</p>
+      <button onclick="showInfo('Net Banking')">Learn More</button>
+    </div>
+
+    <div class="service">
+      <h2>UPI Payments</h2>
+      <p>Fast and easy transactions with UPI integration.</p>
+      <button onclick="showInfo('UPI Payments')">Learn More</button>
+    </div>
+
+    <div class="service">
+      <h2>E-Wallet</h2>
+      <p>Recharge, pay bills, and shop with ease.</p>
+      <button onclick="showInfo('E-Wallet')">Learn More</button>
+    </div>
+  </section>
+
+  <section class="enquiry">
+    <h2>Request Digital Banking Services</h2>
+    <form id="digitalForm">
+      <label for="name">Full Name:</label>
+      <input type="text" id="name" required>
+
+      <label for="email">Email:</label>
+      <input type="email" id="email" required>
+
+      <label for="service">Select Service:</label>
+      <select id="service" required>
+        <option value="">-- Select --</option>
+        <option value="Mobile Banking">Mobile Banking</option>
+        <option value="Net Banking">Net Banking</option>
+        <option value="UPI Payments">UPI Payments</option>
+        <option value="E-Wallet">E-Wallet</option>
+      </select>
+
+      <button type="submit">Submit Request</button>
+    </form>
+
+    <p id="confirmation"></p>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 MyBank. All rights reserved.</p>
+
+
+    <div class="go"><li><a href="index.html">Go Back</a></li></divclass></div>
+  </footer>
+  <script>
+    function showInfo(service) {
+      alert("More details about " + service + " will be available soon!");
+   }
+
+   document.getElementById("digitalForm").addEventListener("submit", function(e) {
+     e.preventDefault();
+
+     const name = document.getElementById("name").value;
+     const email = document.getElementById("email").value;
+     const service = document.getElementById("service").value;
+
+     document.getElementById("confirmation").innerText = 
+       `Thank you ${name}! Your request for ${service} has been received. We will contact you at ${email}.`;
+
+       // Save in localStorage
+  /*let requests = JSON.parse(localStorage.getItem("digitalRequests")) || [];
+  requests.push({ name, email, service, date: new Date().toLocaleString() });
+  localStorage.setItem("digitalRequests", JSON.stringify(requests)); */
+});
+
+
+  </script>
+  
+</body>
+</html>
